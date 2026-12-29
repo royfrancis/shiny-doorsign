@@ -1,0 +1,6 @@
+---
+format:
+  nbis-doorsign-typst:
+    keep-typ: false
+    font-paths: fonts
+---

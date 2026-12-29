@@ -1,0 +1,42 @@
+---
+persons:
+  - name: "John Doe"
+    text: |
+      **Systems Developer, NBIS** \
+      Dept. of Cell and Molecular Biology (ICM) \
+      john.doe@example.com
+    image:
+      path: "www/profile.png"
+  - name: "Jane Doe"
+    text: |
+      **Bioinformatician, NBIS** \
+      Dept. of Med. Biochem & Microb (IMBIM) \
+      jane.doe@example.com
+    image:
+      path: "www/profile.png"
+  - name: "Alex Doe"
+    text: |
+      **Bioinformatician, NBIS** \
+      Dept. of Med. Biochem & Microb (IMBIM) \
+      alex.doe@example.com
+    image:
+      path: "www/profile.png"
+profile-height: 30mm
+gap-above: 10mm
+gap-below: 1mm
+font: "Lato"
+font-size: 12pt
+tracking: 0.02em
+logo-left:
+  path: "www/logos/nbis.svg"
+logo-right:
+  path: "www/logos/scilifelab.svg"
+logo-left-height: 9mm
+logo-right-height: 9mm
+text-color: "#444444"
+trim-color: "#C0C0C0"
+format:
+  nbis-doorsign-typst:
+    keep-typ: false
+    font-paths: fonts
+---
