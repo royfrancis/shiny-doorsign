@@ -1,14 +1,81 @@
 /* shiny-doorsign custom styles */
 
-.card.bslib-card {
+/* font of the interface */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* shared by all apps */
+.app-card.bslib-card {
   height: calc(100vh - (calc(var(--bs-gutter-x) * .5))*2);
   margin: calc(var(--bs-gutter-x) * .5) 0;
 }
 
+.bslib-sidebar-layout {
+  --bslib-sidebar-padding: 1rem;
+  --bslib-sidebar-bg: #FFFFFF;
+}
+
 .bslib-sidebar-layout>.sidebar>.sidebar-content {
-  padding: 1em;
-  padding-top: 2em;
+  min-height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
   gap: 6px;
+}
+
+/* empty area for the arrow that closes the sidebar, the inputs scroll below it */
+.bslib-sidebar-layout>.sidebar>.sidebar-content::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex-shrink: 0;
+  height: 2em;
+  /* the gap between the inputs is included in the height */
+  margin: 0 calc(var(--bslib-sidebar-padding) * -1) -6px;
+  background-color: #FFFFFF;
+}
+
+/* on phones the arrow is above the inputs */
+@media (max-width: 575.98px) {
+  .bslib-sidebar-layout>.sidebar>.sidebar-content::before {
+    display: none;
+  }
+}
+
+/* buttons that stay at the bottom while the inputs scroll */
+.sidebar-actions {
+  position: sticky;
+  /* a bit lower than the edge, so that no text is visible below the buttons */
+  bottom: -3px;
+  /* above the inputs, below open lists */
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* fills the width of the sidebar */
+  margin: auto calc(var(--bslib-sidebar-padding) * -1) 0;
+  padding: 0.8rem var(--bslib-sidebar-padding) calc(1rem + 3px);
+  background-color: #FFFFFF;
+  border-top: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+
+.bslib-mb-spacing {
+  margin-bottom: unset;
 }
 
 .form-group {
@@ -25,9 +92,13 @@ label.control-label {
   margin-left: 0.3rem;
 }
 
-hr {
-  color: gray;
-  margin: 0.8rem 0;
+.form-control {
+  font-size: 0.8rem;
+}
+
+.shiny-input-container .checkbox {
+  margin: 0.6rem 0 0 0.3rem;
+  font-size: 0.8rem;
 }
 
 #out_pdf {
@@ -39,13 +110,9 @@ hr {
   font-size: 1.5em;
 }
 
-.form-control {
-  font-size: 0.8rem;
-}
-
 .help-note {
   font-size: 0.7rem;
-  color: #C0C0C0;
+  color: #666666;
   margin-top: 2px;
 }
 
@@ -57,8 +124,13 @@ hr {
   background-size: cover;
 }
 
-.app-card-header {
+/* the banner fills the header, bslib adds padding with a stronger selector */
+.app-card.bslib-card .app-card-header {
   padding: 0;
+}
+
+.app-card-header .app-header {
+  width: 100%;
 }
 
 .app-footer {
@@ -66,20 +138,43 @@ hr {
   padding: 0.5em;
 }
 
-.accordion-body {
-  padding-top: 0.2em;
+.app-footer a {
+  color: #4C6B12;
 }
 
-button.accordion-button {
-  font-size: 0.9rem;
-  padding: 0.8rem;
+/* dark text on light colors is easier to read */
+.btn-primary,
+.btn-warning {
+  --bs-btn-color: #212529;
+  --bs-btn-hover-color: #212529;
+  --bs-btn-active-color: #212529;
+  --bs-btn-disabled-color: #212529;
 }
 
-.accordion .accordion-icon {
-  margin-right: 0.5rem !important;
+/* image picker, with the same colors as the other lists */
+.app-card .bootstrap-select>.dropdown-toggle {
+  --bs-btn-bg: #FFFFFF;
+  --bs-btn-border-color: var(--bs-border-color);
 }
 
-.accordion {
-  margin: 0.4em 0;
+.app-card .bootstrap-select>.dropdown-toggle.bs-placeholder {
+  color: var(--bs-body-color);
 }
 
+.image-picker-outer {
+  width: 80px;
+}
+
+.image-picker-inner {
+  display: inline;
+  vertical-align: middle;
+  padding-left: 10px;
+}
+
+.modal-body {
+  display: grid;
+}
+
+.modal-dialog .modal-header {
+  background-color: #f3f8e5;
+}
