@@ -1,0 +1,21 @@
+[workspace]
+name = "shiny-doorsign"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[dependencies]
+r-base = "4.6.2.*"
+quarto = "1.11.10.*"
+r-shiny = "*"
+r-bslib = "*"
+r-markdown = "*"
+r-quarto = "*"
+r-colourpicker = "*"
+r-shinywidgets = "*"
+r-later = "*"
+r-promises = "*"
+r-processx = "*"
+r-yaml = "*"
+
+[tasks]
+shiny = { cmd = "Rscript -e \"shiny::runApp('.', host = '127.0.0.1', port = 3838, launch.browser = TRUE)\"", description = "Run the shiny app" }
